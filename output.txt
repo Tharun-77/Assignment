@@ -1,0 +1,47 @@
+Command 1: 
+curl --location 'http://localhost:3000/auth/login' \
+--header 'Content-Type: application/json' \
+--data-raw '{"email":"tharunthej.reddy8@gmail.com","password":"TaRuN#JJK"}'
+
+Output 1: 
+{
+    "message": "OTP sent",
+    "loginSessionId": "qa6z9o"
+}
+
+Extracted OTP from server logs: 350424
+
+Command 2: 
+curl --location 'http://localhost:3000/auth/verify-otp' \
+--header 'Content-Type: application/json' \
+--data '{"loginSessionId":"qa6z9o","otp":"350424"}'
+
+Output 2: 
+{
+    "message":"OTP verified",
+    "sessionId":"qa6z9o"
+}
+
+Command 3: 
+curl --location --request POST 'http://localhost:3000/auth/token' \
+--header 'Cookie: cookies.txt'
+
+Output 3: 
+{
+    "access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imxlbm92by5hc3NpZ25tZW50QGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoidzA3czNmIiwiaWF0IjoxNzcwODk4MzkxLCJleHAiOjE3NzA4OTkyOTF9.OvEsSvnWj3XjXTQc7ECBwV5T6LavasNy44LaacYlhls",
+    "expires_in":900
+}
+
+Command 4: curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imxlbm92by5hc3NpZ25tZW50QGV4YW1wbGUuY29tIiwic2Vzc2lvbklkIjoidzA3czNmIiwiaWF0IjoxNzcwODk4MzkxLCJleHAiOjE3NzA4OTkyOTF9.OvEsSvnWj3XjXTQc7ECBwV5T6LavasNy44LaacYlhls" http://localhost:3000/protected
+Output 4: 
+{
+    "message":"Access granted",
+    "user":
+        {
+            "email":"tharunthej.reddy8@gmail.com",
+            "sessionId":"qa6z9o",
+            "iat":1770898391,
+            "exp":1770899291
+        },
+    "success_flag":"FLAG-bGVub3ZvLmFzc2lnbm1lbnRAZXhhbXBsZS5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="
+}
